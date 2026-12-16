@@ -1,0 +1,89 @@
+
+==================================================
+PROYECTO FINAL - SISTEMAS OPERATIVOS
+GRUPO 03 - SPRINT 3
+==================================================
+
+1. CONSTRUCCION DE LA IMAGEN DOCKER
+
+cd ~/sprint3
+
+docker build -t grupo3-fedora:v1 .
+
+docker images
+
+2. EJECUCION Y ADMINISTRACION DEL CONTENEDOR
+
+docker run -d --name prueba-grupo3 grupo3-fedora:v1
+
+docker ps
+
+docker exec prueba-grupo3 whoami
+
+docker logs prueba-grupo3
+
+docker inspect prueba-grupo3
+
+docker stop prueba-grupo3
+
+docker rm prueba-grupo3
+
+3. PUBLICACION EN DOCKER HUB
+
+docker tag grupo3-fedora:v1 yahironfernandez/grupo3-fedora:v1
+
+docker login
+
+docker push yahironfernandez/grupo3-fedora:v1
+
+4. DESCARGA DE LA IMAGEN PUBLICADA
+
+docker rmi grupo3-fedora:v1 yahironfernandez/grupo3-fedora:v1
+
+docker pull yahironfernandez/grupo3-fedora:v1
+
+docker images
+
+5. INICIO DE MINIKUBE
+
+minikube start --driver=docker --memory=2048
+
+minikube status
+
+minikube kubectl -- get nodes
+
+6. DESPLIEGUE DE KUBERNETES
+
+minikube kubectl -- apply -f ~/sprint3/deployment.yaml
+
+minikube kubectl -- get deployments
+
+minikube kubectl -- get pods
+
+7. VERIFICACION DEL CONTENEDOR EN KUBERNETES
+
+minikube kubectl -- exec deployment/grupo3-fedora -- whoami
+
+minikube kubectl -- exec deployment/grupo3-fedora -- sh -c 'git --version && gcc --version | head -n 1 && curl --version | head -n 1'
+
+8. ESCALADO A CUATRO REPLICAS
+
+minikube kubectl -- scale deployment grupo3-fedora --replicas=4
+
+minikube kubectl -- get pods
+
+minikube kubectl -- get deployment grupo3-fedora
+
+9. PRUEBA DE RECREACION AUTOMATICA
+
+minikube kubectl -- delete pod NOMBRE_DEL_POD
+
+minikube kubectl -- get pods
+
+10. DETENER MINIKUBE
+
+minikube stop
+
+==================================================
+FIN DEL SPRINT 3 - GRUPO 03
+==================================================
