@@ -1,0 +1,19 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grupo3-fedora
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: grupo3-fedora
+  template:
+    metadata:
+      labels:
+        app: grupo3-fedora
+    spec:
+      containers:
+        - name: fedora
+          image: yahironfernandez/grupo3-fedora:v1
+          command: ["sleep", "infinity"]
